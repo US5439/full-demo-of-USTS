@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USTS — Supplier Trust Score</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-dark: #062c6a;
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --success: #4CAF50;
+      --warning: #FF9800;
+      --danger: #F44336;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    /* Score Checker */
+    .score-container {
+      padding: 20px 20px;
+      text-align: center;
+    }
+    .score-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    .score-card h2 {
+      color: var(--brand-dark);
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+    .score-input {
+      width: 100%;
+      max-width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .cta-button {
+      background: var(--brand);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+    .cta-button:hover { background: var(--brand-dark); }
+
+    /* Results */
+    .score-value {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .score-value.good { color: var(--success); }
+    .score-value.medium { color: var(--warning); }
+    .score-value.bad { color: var(--danger); }
+
+    /* Radar Chart */
+    .chart-container {
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+    .chart-container canvas {
+      max-width: 100%;
+      height: auto !important;
+    }
+
+    /* Supplier Details */
+    .supplier-details {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9fafb;
+      border-radius: 10px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 14px;
+    }
+    .supplier-details h3 { margin-bottom: 10px; color: var(--brand-dark); font-size: 16px; }
+    .supplier-details p { margin-bottom: 6px; color: var(--muted); }
+
+    /* PDF download */
+    .download-container {
+      margin-top: 20px;
+    }
+
+    /* Responsive adjustments */
+    @media screen and (max-width: 768px) {
+      header { padding: 15px 20px; flex-direction: column; align-items: flex-start; }
+      .score-container { padding: 15px; }
+      .score-card { padding: 15px; }
+      .score-card h2 { font-size: 16px; }
+      .score-value { font-size: 24px; }
+      .supplier-details { font-size: 13px; padding: 12px; }
+      .supplier-details h3 { font-size: 15px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      header { padding: 10px 15px; }
+      nav { gap: 5px; margin-top: 8px; }
+      .score-card h2 { font-size: 15px; }
+      .score-value { font-size: 22px; }
+      .cta-button { font-size: 15px; padding: 10px 15px; }
+      .supplier-details { font-size: 12px; padding: 10px; }
+      .supplier-details h3 { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="brand">USTS — Universal Supplier Trust Score</div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="score.html">Trust Score</a>
+      <a href="supplier.html">Supplier</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="reports.html">Reports</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <!-- Score Checker -->
+  <section class="score-container">
+    <h1>Supplier Trust Score</h1>
+    <div class="score-card">
+      <h2>Enter Supplier Name</h2>
+      <input type="text" id="supplierNameInput" class="score-input" placeholder="Enter supplier name" />
+      <button class="cta-button" id="checkScore">Check Trust Score</button>
+    </div>
+
+    <!-- Score Results -->
+    <div id="scoreResults" class="score-card" style="display:none;">
+      <h2>Trust Score Result</h2>
+      <div class="score-value good" id="trustScore">82/100</div>
+      <div class="chart-container">
+        <canvas id="scoreRadarChart" width="400" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Supplier Details -->
+    <div id="supplierDetails" class="supplier-details" style="display:none;">
+      <h3>Supplier Information</h3>
+      <p><strong>Name:</strong> <span id="detailName"></span></p>
+      <p><strong>Sector:</strong> <span id="detailSector"></span></p>
+      <p><strong>Contact:</strong> <span id="detailContact"></span></p>
+      <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+      <p><strong>Location:</strong> <span id="detailLocation"></span></p>
+    </div>
+
+    <!-- Download PDF -->
+    <div class="download-container" id="downloadContainer" style="display:none;">
+      <button class="cta-button" id="downloadPdf">Download PDF Report</button>
+    </div>
+  </section>
+
+  <!-- Script -->
+  <script>
+    const suppliers = {
+      "Acme Global Supplies": {
+        sector: "Logistics",
+        contact: "+1-555-234-5678",
+        email: "contact@acmeglobal.com",
+        location: "New York, USA"
+      }
+    };
+    let radarChart;
+    document.getElementById('checkScore').addEventListener('click', () => {
+      const supplierName = document.getElementById('supplierNameInput').value.trim();
+      if (supplierName) {
+        localStorage.setItem("supplierName", supplierName);
+        document.getElementById('trustScore').textContent = "82/100";
+        document.getElementById('scoreResults').style.display = 'block';
+        document.getElementById('downloadContainer').style.display = 'block';
+        const details = suppliers[supplierName] || {
+          sector: "01",
+          contact: "9745684234",
+          email: "oildepertment@gmail.com",
+          location: "UAE, Abudhabi"
+        };
+        document.getElementById('detailName').textContent = supplierName;
+        document.getElementById('detailSector').textContent = details.sector;
+        document.getElementById('detailContact').textContent = details.contact;
+        document.getElementById('detailEmail').textContent = details.email;
+        document.getElementById('detailLocation').textContent = details.location;
+        document.getElementById('supplierDetails').style.display = 'block';
+        if (radarChart) radarChart.destroy();
+        const ctx = document.getElementById('scoreRadarChart').getContext('2d');
+        radarChart = new Chart(ctx, {
+          type: 'radar',
+          data: {
+            labels: ['Compliance', 'Risk Level', 'Performance', 'History', 'Financial Stability'],
+            datasets: [{
+              label: 'Supplier Trust Score',
+              data: [82, 82, 82, 82, 82],
+              backgroundColor: 'rgba(15, 98, 254, 0.2)',
+              borderColor: '#0f62fe',
+              borderWidth: 2
+            }]
+          },
+          options: { scale: { ticks: { beginAtZero: true, max: 100 } } }
+        });
+      } else { alert('Please enter a valid supplier name.'); }
+    });
+
+    document.getElementById('downloadPdf').addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("Supplier Trust Score Report", 20, 20);
+      doc.text(`Supplier: ${document.getElementById('detailName').textContent}`, 20, 30);
+      doc.text(`Trust Score: 82/100`, 20, 40);
+      doc.text(`Sector: ${document.getElementById('detailSector').textContent}`, 20, 50);
+      doc.text(`Contact: ${document.getElementById('detailContact').textContent}`, 20, 60);
+      doc.text(`Email: ${document.getElementById('detailEmail').textContent}`, 20, 70);
+      doc.text(`Location: ${document.getElementById('detailLocation').textContent}`, 20, 80);
+      const chartImage = document.getElementById('scoreRadarChart').toDataURL();
+      doc.addImage(chartImage, 'PNG', 20, 90, 170, 100);
+      doc.save('trust_score_report.pdf');
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const storedName = localStorage.getItem("supplierName");
+      if (storedName) { document.getElementById('supplierNameInput').value = storedName; }
+    });
+  </script>
+</body>
+</html>

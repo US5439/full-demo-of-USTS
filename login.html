@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USTS — Login</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-dark: #062c6a;
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+      color: white;
+      padding: 20px 40px;
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+
+    /* Form */
+    .form-container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .form-container h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: var(--brand-dark);
+      text-align: center;
+    }
+    .form-container label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .form-container input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: 1px solid #e6e9ef;
+      font-size: 14px;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 14px;
+      background: var(--brand);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .form-container button:hover { background: var(--brand-dark); }
+
+    /* Link */
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .back-link a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .back-link a:hover { text-decoration: underline; }
+
+    /* 📱 Responsive Fixes */
+    @media (max-width: 480px) {
+      header { padding: 15px 20px; }
+      .brand { font-size: 18px; }
+      .form-container { margin: 20px 15px; padding: 20px; }
+      .form-container h1 { font-size: 24px; }
+      .form-container input { padding: 10px; font-size: 13px; }
+      .form-container button { padding: 12px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="brand">USTS — Universal Supplier Trust Score</div>
+  </header>
+
+  <!-- Login Form -->
+  <section class="form-container">
+    <h1>Login to USTS</h1>
+    <form action="dashboard.html" method="GET">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required />
+
+      <label for="companyName">Company Name</label>
+      <input type="text" id="companyName" name="companyName" placeholder="Enter your company name" required />
+
+      <label for="email">Company Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your company email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- Link back to the index -->
+    <div class="back-link">
+      <a href="index.html">Back to introduction page</a>
+    </div>
+  </section>
+
+</body>
+</html>

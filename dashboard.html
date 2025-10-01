@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USTS — Dashboard</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-dark: #062c6a;
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+
+    /* Navbar */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dashboard */
+    .dashboard-container {
+      display: flex;
+      justify-content: space-between;
+      padding: 40px;
+      gap: 20px;
+    }
+    .dashboard-stats,
+    .dashboard-alerts,
+    .dashboard-suppliers {
+      width: 32%;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .dashboard-stats h2, .dashboard-alerts h2, .dashboard-suppliers h2 {
+      font-size: 20px;
+      color: var(--brand-dark);
+      margin-bottom: 20px;
+    }
+    .stats-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .stats-card h3 {
+      font-size: 18px;
+      color: var(--brand-dark);
+      margin-bottom: 8px;
+    }
+    .stats-card p {
+      color: var(--muted);
+    }
+
+    /* Supplier List */
+    .supplier-list {
+      list-style: none;
+      padding: 0;
+    }
+    .supplier-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .supplier-item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .supplier-item .status {
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    /* Chart */
+    .chart-container {
+      margin: 40px auto;
+      max-width: 400px;
+      text-align: center;
+    }
+    .chart-container canvas {
+      max-width: 300px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Example Suppliers */
+    .examples {
+      background: var(--card);
+      margin: 40px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .examples h2 {
+      font-size: 20px;
+      color: var(--brand-dark);
+      margin-bottom: 15px;
+    }
+    .examples ul {
+      list-style: none;
+      padding: 0;
+    }
+    .examples li {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .examples li:last-child { border-bottom: none; }
+
+    /* 📱 Mobile Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+      nav ul { flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+      .dashboard-container { flex-direction: column; padding: 20px; }
+      .dashboard-stats, .dashboard-alerts, .dashboard-suppliers { width: 100%; margin-bottom: 20px; }
+      .chart-container { max-width: 100%; margin: 20px auto; }
+      .examples { margin: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Navbar -->
+  <header>
+    <div class="brand">USTS — Universal Supplier Trust Score</div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="score.html">Trust Score</a></li>
+        <li><a href="supplier.html">Supplier</a></li>
+        <li><a href="alerts.html">Alerts</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Dashboard Content -->
+  <section class="dashboard-container">
+    <!-- Stats Section -->
+    <div class="dashboard-stats">
+      <h2>Key Stats</h2>
+      <div class="stats-card">
+        <h3>Total Suppliers Monitored</h3>
+        <p>100</p>
+      </div>
+      <div class="stats-card">
+        <h3>Average Trust Score</h3>
+        <p>75/100</p>
+      </div>
+      <div class="stats-card">
+        <h3>Risks Identified</h3>
+        <p>12</p>
+      </div>
+    </div>
+
+    <!-- Alerts Section -->
+    <div class="dashboard-alerts">
+      <h2>Recent Alerts</h2>
+      <ul>
+        <li class="supplier-item">
+          <div>
+            <strong>Desert Oil Services</strong><br />
+            <span>Risk Level: High</span>
+          </div>
+          <div class="status">Action Required</div>
+        </li>
+        <li class="supplier-item">
+          <div>
+            <strong>Gulf Steel Co</strong><br />
+            <span>Risk Level: Medium</span>
+          </div>
+          <div class="status">Reviewed</div>
+        </li>
+        <li class="supplier-item">
+          <div>
+            <strong>Global Electronics</strong><br />
+            <span>Risk Level: Low</span>
+          </div>
+          <div class="status">Reviewed</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Suppliers Section -->
+    <div class="dashboard-suppliers">
+      <h2>Supplier Health</h2>
+      <ul class="supplier-list">
+        <li class="supplier-item">
+          <div>
+            <strong>Desert Oil Services</strong><br />
+            <span>Score: 72/100</span>
+          </div>
+          <span>Medium Risk</span>
+        </li>
+        <li class="supplier-item">
+          <div>
+            <strong>Gulf Steel Co</strong><br />
+            <span>Score: 85/100</span>
+          </div>
+          <span>Low Risk</span>
+        </li>
+        <li class="supplier-item">
+          <div>
+            <strong>Global Electronics</strong><br />
+            <span>Score: 50/100</span>
+          </div>
+          <span>High Risk</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Risk Chart -->
+  <section class="chart-container">
+    <h2>Supplier Risk Distribution</h2>
+    <canvas id="riskChart"></canvas>
+  </section>
+
+  <!-- Example Suppliers -->
+  <section class="examples">
+    <h2>Example Recommended Suppliers</h2>
+    <ul>
+      <li><strong>Alpha Logistics Ltd</strong> — Score: 90/100 (Low Risk)</li>
+      <li><strong>BlueOcean Chemicals</strong> — Score: 78/100 (Medium Risk)</li>
+      <li><strong>Prime Engineering Works</strong> — Score: 82/100 (Low Risk)</li>
+      <li><strong>Sunrise Textiles</strong> — Score: 70/100 (Medium Risk)</li>
+    </ul>
+  </section>
+
+  <!-- Chart.js Script -->
+  <script>
+    const ctx = document.getElementById('riskChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+        datasets: [{
+          label: 'Supplier Risk Distribution',
+          data: [50, 30, 20],
+          backgroundColor: ['#4CAF50', '#FF9800', '#F44336'],
+          borderWidth: 1
+        }]
+      },
+      options: { responsive: true }
+    });
+  </script>
+</body>
+</html>

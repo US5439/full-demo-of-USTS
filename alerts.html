@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USTS — Alerts</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-dark: #062c6a;
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --high: #f44336;
+      --medium: #ff9800;
+      --low: #4caf50;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    /* Page */
+    .alerts-container {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+
+    /* Alerts List */
+    .alerts-list {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .alerts-list h2 {
+      font-size: 20px;
+      color: var(--brand-dark);
+      margin-bottom: 20px;
+    }
+    .alert-item {
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: #f9fafb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .alert-item h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .alert-item p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .alert-item .level {
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .level.high { color: var(--high); }
+    .level.medium { color: var(--medium); }
+    .level.low { color: var(--low); }
+
+    /* Chart */
+    .chart-box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .chart-box h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: var(--brand-dark);
+    }
+    canvas { max-width: 100%; }
+
+    /* 📱 Mobile Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+      nav { gap: 10px; margin-top: 10px; }
+      .alerts-container { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Navbar -->
+  <header>
+    <div class="brand">USTS — Universal Supplier Trust Score</div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="score.html">Trust Score</a>
+      <a href="supplier.html">Supplier</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="reports.html">Reports</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <!-- Alerts Content -->
+  <section class="alerts-container">
+    <!-- Alerts List -->
+    <div class="alerts-list">
+      <h2 id="alertsTitle">Alerts for Acme Global Supplies</h2>
+
+      <div class="alert-item">
+        <h3>Minor Shipment Delay</h3>
+        <p>Shipment delayed by 5 days due to customs clearance issues.</p>
+        <span class="level low">Low Risk — Monitor Only</span>
+      </div>
+
+      <div class="alert-item">
+        <h3>Compliance Audit Scheduled</h3>
+        <p>Next compliance audit is planned for Q4 2025.</p>
+        <span class="level medium">Medium Risk — Prepare Documentation</span>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-box">
+      <h2>Alert Severity Distribution</h2>
+      <canvas id="alertChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Chart + LocalStorage Script -->
+  <script>
+    // Chart
+    const ctx = document.getElementById('alertChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+        datasets: [{
+          data: [0, 1, 1], // based on demo alerts
+          backgroundColor: ['#f44336', '#ff9800', '#4caf50'],
+          borderWidth: 1
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // LocalStorage for Supplier Name
+    document.addEventListener("DOMContentLoaded", () => {
+      const storedName = localStorage.getItem("supplierName");
+      if (storedName) {
+        document.getElementById("alertsTitle").textContent = `Alerts for ${storedName}`;
+      }
+    });
+  </script>
+</body>
+</html>

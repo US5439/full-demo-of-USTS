@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USTS — Reports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-dark: #062c6a;
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header { 
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand)); 
+      color: white; 
+      padding: 20px 40px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-weight: 600; font-size: 14px; }
+    nav a:hover { text-decoration: underline; }
+
+    /* Page */
+    .reports-container { padding: 40px; display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+
+    /* Reports List */
+    .reports-list { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .reports-list h2 { font-size: 20px; color: var(--brand-dark); margin-bottom: 20px; }
+    .report-item { display: flex; justify-content: space-between; align-items: center; padding: 14px; margin-bottom: 12px; border-radius: 10px; background: #f9fafb; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .report-item span { font-size: 14px; color: var(--muted); }
+    .download-btn { background: var(--brand); color: white; padding: 6px 14px; border-radius: 6px; font-size: 13px; border: none; cursor: pointer; }
+    .download-btn:hover { background: var(--brand-dark); }
+
+    /* Chart */
+    .chart-box { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); text-align: center; }
+    .chart-box h2 { font-size: 20px; margin-bottom: 20px; color: var(--brand-dark); }
+    canvas { max-width: 100%; }
+
+    /* 📱 Mobile Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+      nav { gap: 10px; margin-top: 10px; }
+      .reports-container { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+      .report-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .download-btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">USTS — Universal Supplier Trust Score</div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="score.html">Trust Score</a>
+      <a href="supplier.html">Supplier</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="reports.html">Reports</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <section class="reports-container">
+    <div class="reports-list">
+      <h2 id="reports-title">Reports for Company (Trust Score: 82/100)</h2>
+
+      <div class="report-item">
+        <div>
+          <strong>Monthly Risk Report</strong><br />
+          <span id="monthly-report">Company — August 2025</span>
+        </div>
+        <button class="download-btn">Download</button>
+      </div>
+
+      <div class="report-item">
+        <div>
+          <strong>Quarterly Supplier Performance</strong><br />
+          <span id="quarterly-report">Company — Q2 2025</span>
+        </div>
+        <button class="download-btn">Download</button>
+      </div>
+
+      <div class="report-item">
+        <div>
+          <strong>Annual Trust Score Summary</strong><br />
+          <span id="annual-report">Company — 2024</span>
+        </div>
+        <button class="download-btn">Download</button>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h2 id="chart-title">Monthly Trust Score Trend — Company</h2>
+      <canvas id="reportsChart"></canvas>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const supplierName = localStorage.getItem("supplierName") || "Acme Global Supplies";
+
+      // Update texts dynamically
+      document.getElementById("reports-title").textContent = `Reports for ${supplierName} (Trust Score: 82/100)`;
+      document.getElementById("monthly-report").textContent = `${supplierName} — August 2025`;
+      document.getElementById("quarterly-report").textContent = `${supplierName} — Q2 2025`;
+      document.getElementById("annual-report").textContent = `${supplierName} — 2024`;
+      document.getElementById("chart-title").textContent = `Monthly Trust Score Trend — ${supplierName}`;
+
+      // Chart
+      const ctx = document.getElementById('reportsChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+          datasets: [{
+            label: 'Trust Score',
+            data: [82, 81, 80, 78, 79, 81, 83, 82],
+            borderColor: '#0f62fe',
+            backgroundColor: 'rgba(15, 98, 254, 0.2)',
+            borderWidth: 2,
+            tension: 0.3,
+            fill: true,
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom' } },
+          scales: { y: { beginAtZero: false, min: 70, max: 100 } }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

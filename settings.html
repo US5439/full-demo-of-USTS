@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USTS — Settings</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #0f62fe;
+      --brand-dark: #062c6a;
+      --bg: #f4f7fb;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --success: #4CAF50;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+    nav a { color: white; text-decoration: none; font-weight: 600; font-size: 14px; }
+    nav a:hover { text-decoration: underline; }
+
+    /* Settings Container */
+    .settings-container {
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .settings-card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .settings-card h2 {
+      color: var(--brand-dark);
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .setting-item label {
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .setting-item input[type="text"],
+    .setting-item input[type="email"],
+    .setting-item input[type="password"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      flex: 1 1 250px;
+      margin-right: 10px;
+      margin-bottom: 5px;
+    }
+
+    .setting-item button {
+      background: var(--brand);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    .setting-item button:hover { background: var(--brand-dark); }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input { display: none; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      border-radius: 26px;
+      transition: .4s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Responsive adjustments */
+    @media screen and (max-width: 768px) {
+      header { padding: 15px 20px; }
+      nav { gap: 10px; margin-top: 8px; }
+      .settings-container { padding: 20px 15px; gap: 20px; }
+      .settings-card { padding: 15px; }
+      .settings-card h2 { font-size: 18px; }
+      .setting-item input[type="text"],
+      .setting-item input[type="email"],
+      .setting-item input[type="password"] { flex: 1 1 100%; margin-right: 0; }
+      .setting-item button { width: 100%; margin-top: 8px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      header { padding: 10px 15px; }
+      nav a { font-size: 13px; }
+      .settings-container { padding: 15px 10px; gap: 15px; }
+      .settings-card h2 { font-size: 16px; }
+      .setting-item input[type="text"],
+      .setting-item input[type="email"],
+      .setting-item input[type="password"] { font-size: 14px; }
+      .setting-item button { font-size: 13px; padding: 8px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="brand">USTS — Universal Supplier Trust Score</div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="score.html">Trust Score</a>
+      <a href="supplier.html">Supplier</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="reports.html">Reports</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <!-- Settings Content -->
+  <section class="settings-container">
+    <!-- Profile Settings -->
+    <div class="settings-card">
+      <h2>Profile Settings</h2>
+      <div class="setting-item">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+        <button id="saveUsername">Save</button>
+      </div>
+      <div class="setting-item">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <button id="saveEmail">Save</button>
+      </div>
+      <div class="setting-item">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter new password">
+        <button id="savePassword">Save</button>
+      </div>
+    </div>
+
+    <!-- App Preferences -->
+    <div class="settings-card">
+      <h2>App Preferences</h2>
+      <div class="setting-item">
+        <label>Dark Mode</label>
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        <label>Notifications</label>
+        <label class="switch">
+          <input type="checkbox" id="notificationsToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Restore saved preferences
+    document.addEventListener("DOMContentLoaded", () => {
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      document.getElementById("darkModeToggle").checked = darkMode;
+      if(darkMode) document.body.style.background = "#1a1a1a"; 
+
+      const notifications = localStorage.getItem("notifications") !== "false";
+      document.getElementById("notificationsToggle").checked = notifications;
+
+      const savedUsername = localStorage.getItem("username");
+      if(savedUsername) document.getElementById("username").value = savedUsername;
+
+      const savedEmail = localStorage.getItem("email");
+      if(savedEmail) document.getElementById("email").value = savedEmail;
+    });
+
+    // Dark Mode toggle
+    document.getElementById("darkModeToggle").addEventListener("change", (e) => {
+      const isDark = e.target.checked;
+      localStorage.setItem("darkMode", isDark);
+      document.body.style.background = isDark ? "#1a1a1a" : "#f4f7fb";
+    });
+
+    // Notifications toggle
+    document.getElementById("notificationsToggle").addEventListener("change", (e) => {
+      const isEnabled = e.target.checked;
+      localStorage.setItem("notifications", isEnabled);
+    });
+
+    // Save profile settings
+    document.getElementById("saveUsername").addEventListener("click", () => {
+      const username = document.getElementById("username").value.trim();
+      if(username) localStorage.setItem("username", username);
+      alert("Username saved!");
+    });
+    document.getElementById("saveEmail").addEventListener("click", () => {
+      const email = document.getElementById("email").value.trim();
+      if(email) localStorage.setItem("email", email);
+      alert("Email saved!");
+    });
+    document.getElementById("savePassword").addEventListener("click", () => {
+      const password = document.getElementById("password").value.trim();
+      if(password) localStorage.setItem("password", password);
+      alert("Password saved!");
+    });
+  </script>
+</body>
+</html>
